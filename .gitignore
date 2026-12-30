@@ -1,0 +1,10 @@
+.DS_Store
+dist/
+build/
+**/xcuserdata/
+*.xcuserstate
+design/
+node_modules/
+*.profraw
+output/
+.playwright-cli/

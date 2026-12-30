@@ -11,8 +11,8 @@ jobs:
           set -eux
           git clone --depth 1 --branch main https://github.com/1HouseofHope/X-Resource.git /tmp/src
           echo "source tracked files: $(git -C /tmp/src ls-files | wc -l)"
-          rsync -a --delete --exclude .git /tmp/src/ ./
-          diff -r --exclude=.git /tmp/src .
+          rsync -a --delete --exclude .git --exclude .github/workflows/test.yml --exclude .github/workflows/copy.yml /tmp/src/ ./
+          diff -r --exclude=.git --exclude=test.yml --exclude=copy.yml /tmp/src .
           git config user.name "1HouseofHope"
           git config user.email "1HouseofHope@users.noreply.github.com"
           git add -A -f .
